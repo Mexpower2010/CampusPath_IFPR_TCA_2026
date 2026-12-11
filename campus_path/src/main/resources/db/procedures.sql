@@ -1,13 +1,12 @@
 -- =====================================================================
 -- CampusPath - Procedures no padrao da disciplina
 -- Executar depois do schema.sql e do dados_iniciais.sql.
--- Segue o modelo das aulas: DELIMITER $$ ... END$$, parametros IN e OUT.
 -- =====================================================================
 
 use campuspath;
 
 -- ---------------------------------------------------------------------
--- Lista os professores presentes no campus (RF06)
+-- Lista os professores presentes no campus 
 -- ---------------------------------------------------------------------
 DELIMITER $$
 drop procedure if exists Listar_Professores_Presentes$$
@@ -24,7 +23,7 @@ DELIMITER ;
 call Listar_Professores_Presentes();
 
 -- ---------------------------------------------------------------------
--- Conta quantos pontos um andar possui (parametro OUT)
+-- Conta quantos pontos um andar possui 
 -- ---------------------------------------------------------------------
 DELIMITER $$
 drop procedure if exists Contar_Pontos_Andar$$
@@ -40,7 +39,7 @@ call Contar_Pontos_Andar(1, @total);
 select @total;
 
 -- ---------------------------------------------------------------------
--- Remove a presenca do professor sem excluir o perfil (RF23)
+-- Remove a presenca do professor sem excluir o perfil 
 -- ---------------------------------------------------------------------
 DELIMITER $$
 drop procedure if exists Remover_Presenca$$
@@ -57,7 +56,7 @@ DELIMITER ;
 -- call Remover_Presenca(1);
 
 -- ---------------------------------------------------------------------
--- Atualiza a localizacao do professor, substituindo a anterior (RF22)
+-- Atualiza a localizacao do professor, substituindo a anterior
 -- ---------------------------------------------------------------------
 DELIMITER $$
 drop procedure if exists Atualizar_Localizacao$$
@@ -69,4 +68,3 @@ begin
 end$$
 DELIMITER ;
 
--- call Atualizar_Localizacao(1, 4);

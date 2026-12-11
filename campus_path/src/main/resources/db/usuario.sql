@@ -6,7 +6,7 @@
 -- =====================================================================
 
 CREATE USER IF NOT EXISTS 'campuspath'@'localhost'
-    IDENTIFIED BY 'TROCAR_ESTA_SENHA';
+    IDENTIFIED BY 'aluno';
 
 GRANT SELECT, INSERT, UPDATE, DELETE ON campuspath.* TO 'campuspath'@'localhost';
 

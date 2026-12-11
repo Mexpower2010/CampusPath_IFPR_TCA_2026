@@ -1,6 +1,6 @@
 -- =====================================================================
 -- CampusPath - Dados iniciais para teste
--- Executar depois do schema.sql, conectado como root.
+-- Executar depois do schema.sql
 -- Os ids sao informados manualmente para que os trechos e as
 -- localizacoes dos professores apontem para os pontos corretos.
 -- Mapa atual: 4 blocos (Cantina, Bloco de Salas, Bloco Administrativo
@@ -27,7 +27,7 @@ insert into andar(id_andar, nome, nivel, imagem_mapa, id_bloco) values
 (6, 'Primeiro Andar', 1, NULL, 4);
 
 -- ---------------------------------------------------------------------
--- Pontos do mapa (coordenada global = deslocamento do bloco + local)
+-- Pontos do mapa
 -- ---------------------------------------------------------------------
 insert into ponto(id_ponto, id_andar, nome, tipo, coordenada_x, coordenada_y) values
 (1, 1, 'Acesso Cantina', 'ACESSO', 20.0, 20.0),
@@ -96,7 +96,7 @@ insert into ponto(id_ponto, id_andar, nome, tipo, coordenada_x, coordenada_y) va
 (64, 6, 'Elevador Original - 1o Andar', 'ACESSO', 180.0, 145.0);
 
 -- ---------------------------------------------------------------------
--- Trechos (bidirecionais)
+-- Trechos 
 -- ---------------------------------------------------------------------
 insert into trecho(id_trecho, id_ponto_a, id_ponto_b, distancia_metros,
 possui_escadas, usa_elevador, coberto, interditado) values
@@ -171,14 +171,14 @@ possui_escadas, usa_elevador, coberto, interditado) values
 (69, 2, 46, 30.0, false, false, true, false);
 
 -- ---------------------------------------------------------------------
--- Administrador (senha de teste: admin123)
+-- Administrador (senha de teste: 6767)
 -- ---------------------------------------------------------------------
 insert into administrador(id_admin, nome_admin, email_admin, senha_admin) values
 (1, 'Administrador', 'admin@campuspath.ifpr.edu.br',
     '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9');
 
 -- ---------------------------------------------------------------------
--- Professores (senha de teste: 123456)
+-- Professores (senha de teste: 6767)
 -- ---------------------------------------------------------------------
 insert into professor(id_professor, nome, login, senha_hash, foto_perfil,
                       id_ponto_atual, mensagem, mensagem_enviada_em) values

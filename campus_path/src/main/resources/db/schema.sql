@@ -1,10 +1,5 @@
 -- =====================================================================
--- CampusPath - Script de criacao do banco de dados (DDL)
--- TCB 2026 - Linguagem de Programacao II - IFPR Cascavel
--- Baseado no DER da Entrega 1 e no padrao de codigo da disciplina:
---   create database if not exists / use
---   primary key(...) e constraint FK_... foreign key(...) references ...
---   DELIMITER $$ ... END$$ para triggers
+-- cript de criacao do banco de dados (
 -- Executar uma vez no MySQL Workbench conectado como root.
 -- =====================================================================
 
@@ -21,7 +16,7 @@ create table if not exists bloco(
 );
 
 -- ---------------------------------------------------------------------
--- ANDAR (cada andar pertence a exatamente um bloco)
+-- ANDAR 
 -- ---------------------------------------------------------------------
 create table if not exists andar(
    id_andar int not null auto_increment,
@@ -35,7 +30,7 @@ create table if not exists andar(
 );
 
 -- ---------------------------------------------------------------------
--- PONTO (SALA, PASSAGEM ou ACESSO; pertence a exatamente um andar)
+-- PONTO 
 -- ---------------------------------------------------------------------
 create table if not exists ponto(
    id_ponto int not null auto_increment,
@@ -51,7 +46,7 @@ create table if not exists ponto(
 );
 
 -- ---------------------------------------------------------------------
--- TRECHO (bidirecional; extremidades em pontos distintos; distancia > 0)
+-- TRECHO 
 -- ---------------------------------------------------------------------
 create table if not exists trecho(
    id_trecho int not null auto_increment,
@@ -72,7 +67,7 @@ create table if not exists trecho(
 );
 
 -- ---------------------------------------------------------------------
--- PROFESSOR (login unico; localizacao atual opcional e restrita a SALA)
+-- PROFESSOR 
 -- ---------------------------------------------------------------------
 create table if not exists professor(
    id_professor int not null auto_increment,
@@ -90,7 +85,7 @@ mensagem_enviada_em timestamp,
 );
 
 -- ---------------------------------------------------------------------
--- ADMINISTRADOR (email unico)
+-- ADMINISTRADOR 
 -- ---------------------------------------------------------------------
 create table if not exists administrador(
    id_admin int not null auto_increment,
@@ -102,7 +97,7 @@ create table if not exists administrador(
 );
 
 -- ---------------------------------------------------------------------
--- CONTROLE_SYNC (marca qual snapshot do repositorio ja foi aplicado)
+-- CONTROLE_SYNC 
 -- ---------------------------------------------------------------------
 create table if not exists controle_sync(
    id_controle int not null,

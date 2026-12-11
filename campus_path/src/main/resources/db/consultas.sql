@@ -6,7 +6,7 @@
 use campuspath;
 
 -- ---------------------------------------------------------------------
--- Produto cartesiano com filtro = inner join (como em aulaBD)
+-- Produto cartesiano com filtro = inner join 
 -- ---------------------------------------------------------------------
 select *
 from ponto, professor
@@ -17,7 +17,7 @@ from ponto inner join professor on
    ponto.id_ponto = professor.id_ponto_atual;
 
 -- ---------------------------------------------------------------------
--- Todas as salas, com ou sem professor presente (RF03 / RF05)
+-- Todas as salas, com ou sem professor presente 
 -- ---------------------------------------------------------------------
 select ponto.nome as sala, professor.nome as professor, professor.mensagem
 from ponto left join professor on
@@ -44,7 +44,7 @@ from ponto right join professor on
    ponto.id_ponto = professor.id_ponto_atual;
 
 -- ---------------------------------------------------------------------
--- Trechos liberados, com o nome das duas extremidades (base do Dijkstra)
+-- Trechos liberados, com o nome das duas extremidades 
 -- ---------------------------------------------------------------------
 select t.id_trecho,
        pa.nome as ponto_a,
@@ -60,7 +60,7 @@ where t.interditado = false
 order by t.id_trecho;
 
 -- ---------------------------------------------------------------------
--- Trechos que podem ser usados com "evitar escadas" (RF12)
+-- Trechos que podem ser usados com "evitar escadas" 
 -- ---------------------------------------------------------------------
 select id_trecho, id_ponto_a, id_ponto_b, distancia_metros
 from trecho
@@ -68,7 +68,7 @@ where interditado = false
 and possui_escadas = false;
 
 -- ---------------------------------------------------------------------
--- Trechos que podem ser usados com "somente coberto" (RF13)
+-- Trechos que podem ser usados com "somente coberto" 
 -- ---------------------------------------------------------------------
 select id_trecho, id_ponto_a, id_ponto_b, distancia_metros
 from trecho
